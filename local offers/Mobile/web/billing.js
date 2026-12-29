@@ -1,10 +1,87 @@
 (() => {
- 'use strict';
- const base='/local-offers/api/billing';let scriptPromise=null,checkoutBusy=false;
- async function api(route,method='GET',body){let response;try{response=await fetch(base+route,{method,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Local-Offers':'1'},body:body?JSON.stringify(body):undefined});}catch{throw Error('Connection interrupted. Reopen subscription and check payment before retrying.');}const data=await response.json();if(!response.ok)throw Error(data.error||'Payment request failed.');return data;}
- async function status(){let state=await api('/status');const pending=state.history.find(o=>['creating','pending'].includes(o.status))||state.history.find(o=>o.status==='paid');if(pending&&state.configured){try{state=await api('/check','POST',{id:pending.id});}catch(e){state.checkError=e.message;}}return state;}
- function load(){if(window.Razorpay)return Promise.resolve();if(!scriptPromise)scriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://checkout.razorpay.com/v1/checkout.js';script.onload=()=>window.Razorpay?resolve():reject(Error('Checkout could not load.'));script.onerror=()=>{script.remove();scriptPromise=null;reject(Error('Checkout could not load. Check your connection.'));};document.head.append(script);});return scriptPromise;}
- async function checkout(){if(checkoutBusy)throw Error('Checkout is already open.');checkoutBusy=true;try{const state=await status();if(state.active)return JSON.stringify(state);if(state.trialAvailable)return JSON.stringify(await api('/trial','POST'));await load();const order=await api('/orders','POST');if(order.alreadyPaid)return JSON.stringify(order);return await new Promise((resolve,reject)=>{let finished=false,verificationStarted=false,paymentFailed=false;const finish=(error,result)=>{if(finished)return;finished=true;if(error)reject(error);else resolve(JSON.stringify(result));};const payment=new window.Razorpay({key:order.keyId,order_id:order.orderId,amount:order.amount,currency:order.currency,name:order.name,description:order.description,prefill:order.prefill,theme:{color:'#FF2D6A'},handler:async result=>{verificationStarted=true;try{const verified=await api('/verify','POST',{id:order.id,orderId:result.razorpay_order_id,paymentId:result.razorpay_payment_id,signature:result.razorpay_signature});if(!verified.active)throw Error('Payment is pending capture. Reopen this page to check payment; do not pay again.');finish(null,verified);}catch(error){finish(error);}},modal:{ondismiss:async()=>{if(verificationStarted)return;try{const checked=await api('/check','POST',{id:order.id});if(checked.active)finish(null,checked);else finish(Error(paymentFailed?'Payment failed. Try another method or check payment status.':'Checkout closed. No subscription activated. If you paid, tap Check payment.'));}catch(error){finish(error);}}}});payment.on('payment.failed',()=>{paymentFailed=true;});payment.open();});}finally{checkoutBusy=false;}}
- window.localOffersBilling=Object.freeze({status:async()=>JSON.stringify(await status()),checkout,check:async()=>JSON.stringify(await status())});
-})();
+  'use strict';
 
+  function sb() {
+    return window.localOffersSupabase;
+  }
+
+  async function currentAccount() {
+    const raw = await window.localOffersAuth.session();
+    if (raw === 'null') throw new Error('Sign in to manage your subscription.');
+    return JSON.parse(raw);
+  }
+
+  function formatState(role, row) {
+    const now = Date.now();
+    const startsAt = row?.starts_at ? Date.parse(row.starts_at) : null;
+    const expiresAt = row?.expires_at ? Date.parse(row.expires_at) : null;
+    const active = row?.status === 'active' && expiresAt != null && expiresAt > now;
+    return {
+      role,
+      mode: 'free',
+      plan: role === 'owner' ? 'Business Plan' : 'Standard Plan',
+      active,
+      trial: !!row?.is_trial,
+      startsAt,
+      expiresAt,
+      trialAvailable: role === 'customer' && !row,
+      amount: 0,
+      renewalAmount: 0,
+      currency: 'INR',
+      automaticRenewal: false,
+      configured: true,
+      history: row
+        ? [
+            {
+              id: `${row.user_id}:${row.role}`,
+              amount: 0,
+              status: active ? 'paid' : row.status,
+              createdAt: startsAt,
+              expiresAt,
+            },
+          ]
+        : [],
+    };
+  }
+
+  async function status() {
+    const account = await currentAccount();
+    const rows = await sb().request(
+      `/rest/v1/subscriptions?user_id=eq.${encodeURIComponent(account.user.id)}&role=eq.${encodeURIComponent(account.role)}`
+    );
+    return formatState(account.role, rows?.[0] || null);
+  }
+
+  async function checkout() {
+    const account = await currentAccount();
+    const current = await status();
+    if (current.active) return JSON.stringify(current);
+    const now = new Date();
+    const expires = new Date(now);
+    if (account.role === 'customer') {
+      expires.setUTCMonth(expires.getUTCMonth() + 2);
+    } else {
+      expires.setUTCFullYear(expires.getUTCFullYear() + 1);
+    }
+    await sb().request('/rest/v1/subscriptions', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates' },
+      body: {
+        user_id: account.user.id,
+        role: account.role,
+        plan: account.role === 'owner' ? 'Business Plan (Free)' : 'Standard Plan (Free)',
+        status: 'active',
+        is_trial: account.role === 'customer' && current.trialAvailable,
+        starts_at: now.toISOString(),
+        expires_at: expires.toISOString(),
+      },
+    });
+    return JSON.stringify(await status());
+  }
+
+  window.localOffersBilling = Object.freeze({
+    status: async () => JSON.stringify(await status()),
+    checkout,
+    check: async () => JSON.stringify(await status()),
+  });
+})();

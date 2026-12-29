@@ -1,42 +1,73 @@
 (() => {
-  const base='/local-offers/api/push';
-  let messaging, sdk, token;
-  const key='local-offers.push-token';
-  async function api(path,method='GET',body){const r=await fetch(base+path,{method,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Local-Offers':'1'},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();if(!r.ok)throw Error(data.error||'Could not update notifications.');return data;}
-  window.localOffersPush={
-    async inbox(){return JSON.stringify((await api('/inbox')).items);},
-    async markRead(ids){await api('/inbox','POST',{ids:JSON.parse(ids)});},
-    async offer(id){
-      const response=await fetch('/local-offers/api/posts/'+encodeURIComponent(id),{cache:'no-store'});
-      if(!response.ok)throw Error('This offer is no longer available.');
-      return JSON.stringify((await response.json()).post);
+  'use strict';
+
+  function sb() {
+    return window.localOffersSupabase;
+  }
+
+  async function currentAccount() {
+    const raw = await window.localOffersAuth.session();
+    return raw === 'null' ? null : JSON.parse(raw);
+  }
+
+  window.localOffersPush = {
+    async inbox() {
+      const account = await currentAccount();
+      if (!account) return '[]';
+      const items = await sb().request(
+        `/rest/v1/notifications?audience=in.(all,${encodeURIComponent(account.role)})&order=created_at.desc&limit=50`
+      );
+      const reads = await sb().request(
+        `/rest/v1/notification_reads?select=notification_id&user_id=eq.${encodeURIComponent(account.user.id)}&role=eq.${encodeURIComponent(account.role)}`
+      );
+      const readSet = new Set((reads || []).map((r) => r.notification_id));
+      return JSON.stringify(
+        (items || []).map((n) => ({
+          id: n.id,
+          postId: n.post_id,
+          title: n.title,
+          body: n.body,
+          createdAt: n.created_at ? Date.parse(n.created_at) : 0,
+          isRead: readSet.has(n.id) ? 1 : 0,
+        }))
+      );
     },
-    async bind(){const saved=localStorage.getItem(key);if(saved&&Notification.permission==='granted')await api('/device','POST',{token:saved});},
-    async enable(){
-      if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))throw Error('This browser does not support push notifications. On iPhone, install this app on your Home Screen first.');
-      const permission=await Notification.requestPermission();
-      if(permission!=='granted')throw Error('Allow notifications in your browser settings to enable updates.');
-      const config=await api('/config');if(!config.configured)throw Error('Firebase setup is awaiting the project Web app and web push key.');
-      const appSdk=await import('https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js');
-      sdk=await import('https://www.gstatic.com/firebasejs/12.4.0/firebase-messaging.js');
-      if(!await sdk.isSupported())throw Error('Push notifications are not supported in this browser.');
-      const app=appSdk.getApps().find(a=>a.name==='local-offers-push')||appSdk.initializeApp(config.firebase,'local-offers-push');
-      messaging=sdk.getMessaging(app);
-      const registration=await navigator.serviceWorker.register('/local-offers/app_sw.js?v=4',{scope:'/local-offers/'});
-      await navigator.serviceWorker.ready;
-      token=await sdk.getToken(messaging,{vapidKey:config.vapidKey,serviceWorkerRegistration:registration});
-      await api('/device','POST',{token});
-      localStorage.setItem(key,token);
-      return 'Notifications enabled for this account on this device.';
+    async markRead(ids) {
+      const account = await currentAccount();
+      if (!account) return;
+      const list = JSON.parse(ids);
+      if (!list.length) return;
+      await sb().request('/rest/v1/notification_reads', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=ignore-duplicates' },
+        body: list.map((id) => ({
+          user_id: account.user.id,
+          role: account.role,
+          notification_id: id,
+        })),
+      });
     },
-    async disable(){
-      let failure;
-      try{const saved=token||localStorage.getItem(key);if(saved)await api('/device','DELETE',{token:saved});}catch(error){failure=error;}
-      if(messaging&&sdk){await sdk.deleteToken(messaging);token=null;}
-      else if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration('/local-offers/');const sub=await reg?.pushManager?.getSubscription();if(sub)await sub.unsubscribe();}
-      try{localStorage.removeItem(key);}catch{}
-      if(failure)throw failure;
+    async offer(id) {
+      const rows = await sb().request(
+        `/rest/v1/posts?id=eq.${encodeURIComponent(id)}&select=*,post_media(*)&status=eq.Active&deleted_at=is.null`
+      );
+      const row = rows?.[0];
+      if (!row) throw Error('This offer is no longer available.');
+      const formatted = await window.localOffersPosts._formatPosts([row]);
+      return JSON.stringify(formatted[0]);
+    },
+    async bind() {},
+    async enable() {
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          throw Error('Allow notifications in your browser settings to enable updates.');
+        }
+      }
+      return 'In-app notifications enabled for this account.';
+    },
+    async disable() {
       return 'Notifications disabled on this device.';
-    }
+    },
   };
 })();

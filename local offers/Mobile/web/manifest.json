@@ -1,9 +1,9 @@
 {
-    "id": "/local-offers/",
+    "id": "/",
     "name": "Local Offer Shop",
     "short_name": "Local Offers",
-    "start_url": "/local-offers/",
-    "scope": "/local-offers/",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#FF3B30",
