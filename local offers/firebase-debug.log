@@ -1,0 +1,139 @@
+[debug] [2026-12-29T14:58:30.950Z] ----------------------------------------------------------------------
+[debug] [2026-12-29T14:58:30.952Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Marii\AppData\Local\npm-cache\_npx\ba4f1959e38407b5\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project local-offers-shop-26 --non-interactive
+[debug] [2026-12-29T14:58:30.952Z] CLI Version:   16.0.1
+[debug] [2026-12-29T14:58:30.952Z] Platform:      win32
+[debug] [2026-12-29T14:58:30.952Z] Node Version:  v26.14.0
+[debug] [2026-12-29T14:58:30.952Z] Detected Agent: antigravity
+[debug] [2026-12-29T14:58:30.952Z] Time:          Tue Dec 29 2026 20:28:30 GMT+0530 (India Standard Time)
+[debug] [2026-12-29T14:58:30.952Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-29T14:58:31.645Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-29T14:58:31.646Z] > authorizing via signed-in user (rmariselvam2007@gmail.com)
+[debug] [2026-12-29T14:58:31.646Z] [iam] checking project local-offers-shop-26 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-29T14:58:31.652Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:31.652Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:31.653Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/local-offers-shop-26:testIamPermissions [none]
+[debug] [2026-12-29T14:58:31.653Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/local-offers-shop-26:testIamPermissions  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:31.653Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/local-offers-shop-26:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-29T14:58:33.605Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/local-offers-shop-26:testIamPermissions 200
+[debug] [2026-12-29T14:58:33.605Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/local-offers-shop-26:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-29T14:58:33.605Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:33.606Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:33.606Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/local-offers-shop-26 [none]
+[debug] [2026-12-29T14:58:33.606Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/projects/local-offers-shop-26  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:34.458Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/local-offers-shop-26 200
+[debug] [2026-12-29T14:58:34.458Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/local-offers-shop-26 {"projectId":"local-offers-shop-26","projectNumber":"619509250846","displayName":"Local Offer Shop","name":"projects/local-offers-shop-26","resources":{"hostingSite":"local-offers-shop-26"},"state":"ACTIVE","etag":"1_d252af90-76f8-4ef1-958f-c4329d2834f4"}
+[info] 
+[info] === Deploying to 'local-offers-shop-26'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-12-29T14:58:34.460Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:34.461Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:34.461Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26 [none]
+[debug] [2026-12-29T14:58:34.461Z] >>> [apiv2][(partial)header] GET https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:36.911Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26 200
+[debug] [2026-12-29T14:58:36.911Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26 {"name":"projects/local-offers-shop-26/sites/local-offers-shop-26","defaultUrl":"https://local-offers-shop-26.web.app","type":"DEFAULT_SITE"}
+[debug] [2026-12-29T14:58:36.912Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:36.912Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:36.912Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions [none]
+[debug] [2026-12-29T14:58:36.912Z] >>> [apiv2][(partial)header] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:36.912Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-12-29T14:58:40.572Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions 200
+[debug] [2026-12-29T14:58:40.572Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions {"name":"projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[local-offers-shop-26]: beginning deploy... 
+[info] i  hosting[local-offers-shop-26]: found 112 files in Mobile/build/web 
+[debug] [2026-12-29T14:58:40.586Z] [hosting] uploading with 200 concurrency
+[debug] [2026-12-29T14:58:40.613Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:40.613Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:40.614Z] [hosting] hash cache [TW9iaWxlXGJ1aWxkXHdlYg] stored for 112 files
+[debug] [2026-12-29T14:58:40.614Z] [hosting][hash queue][FINAL] {"max":25,"min":0,"avg":0.7875492446674721,"active":0,"complete":112,"success":112,"errored":0,"retried":0,"total":112,"elapsed":28}
+[debug] [2026-12-29T14:58:40.615Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5:populateFiles [none]
+[debug] [2026-12-29T14:58:40.615Z] >>> [apiv2][(partial)header] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5:populateFiles  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:40.615Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5:populateFiles {"files":{"/push.js":"8f0a8419325a46a177f6eb668ccf93d1a5532ab8bf77637ebd639d0034561363","/privacy.html":"be63bf1994fdff5b992e6ba1ba7e554dfdf94660cf862702f5a80a7babaf9b34","/post_music.js":"f4de994a32e7e18230849338d01de2ac808bd5aa1dbafb55975e00765d57ef01","/posts.js":"7f8ff720938059a43a8a95c520b488f67987d2acbc99abb092f5fe0aaf1f670a","/manifest.json":"c13ee8e8ee7fa10a540e9eeb9076ba3050bc1349d0f5556d484a9ccf8e85fa1e","/main.dart.js":"5ccfc5402311795f0c65d87f1eab39e66110dcab2491b0861a2d43049ca70374","/index.html":"c178b7ae27ddb852ae04018afe27ec994350e701fe1cc5c47e554cc0b7bd8fc4","/flutter_bootstrap.js":"d08a083c6a25ef020f5fba06728647ee6280046b623fe224e9c0db130a5010a2","/flutter.js.map":"5e5758e849590093f964a217d6d750efdc501533a4471b83c286ac3e4e5dfae5","/flutter.js":"340b585c3142b63b726954a8c1e51e0cb2967d1c1909ccbd5094aca767d44a92","/feed_sound.js":"e1c7d69a8a56fe90350c271cb2302b3f1a1b5d0e532cdc20cb5c54c8ed46a110","/favicon.png":"d0862806a880d1887193a2ad3b380ebc6067b057decf0da960aed0b674ff2340","/billing.js":"f211dc385b74b41f750afdb956997fa90f1ab0307b6f5114a9ea09cbc6db9397","/app_sw.js":"8c7d32bd08ddbf5b9bcaf57001bc157861e320ff3d371bffab6acc48de4b3831","/icons/Icon-maskable-512.png":"69fbc40f6ccfe5f35945551fe2d6f12af8bf2e5bb1b93bc1c4713443dbd28106","/icons/Icon-maskable-192.png":"10804038c2c81275f7cb20408c74ebe23fdc0bb21e34d0503e84a37cd6543e82","/icons/Icon-512.png":"65447d2031d16cc24376029e2ab61535004d6eda73962095d2247c2e7f502cb5","/icons/Icon-192.png":"d0862806a880d1887193a2ad3b380ebc6067b057decf0da960aed0b674ff2340","/canvaskit/wimp.wasm":"4f4726211cf7c78a80eb61dbccf51a8dfe92f5cc10984bf7894b15a490e09a84","/canvaskit/wimp.js.symbols":"33fe8ff2d1f77427d3a2f597d9f925ef5a8c0963745663913f8945ca4edead19","/canvaskit/wimp.js":"3d92dca563bd5b0ed7e87680df8ed6db3c3e85690226da446f74787eac9ab000","/canvaskit/skwasm_heavy.wasm":"63e3290a427b41ab4c9d6df340fed977182febb38a335f929c7708dce0fc2e6a","/canvaskit/skwasm_heavy.js.symbols":"999f4ebc6d4ca93cdc93470041c7385fc19299024e0500178ed70e0fc3d7c0c2","/canvaskit/skwasm_heavy.js":"1b0b33768a570a8af6f16bb743c0a21545e157d088bb8894f5073ce16610a64f","/canvaskit/skwasm.wasm":"9f385e4224519c8c4fe0bcbd4b278a36616573834d8dc764237bf2c376431cf3","/canvaskit/skwasm.js.symbols":"156a2c6c515103a2c7445e5cfb9051eb04cab73758fc51319a4f88b5e26a0042","/canvaskit/skwasm.js":"ea0d1dc23d385b4f6edc15d242f5f2dedb5260f0e8ab29acf4cc758ba08d7741","/canvaskit/canvaskit.wasm":"65dd81656ef4a04a1158e22e6164e669da33e66bcdce7701b86302a7440a28c4","/canvaskit/canvaskit.js.symbols":"7a13d96bc9e706fddfdbbcfa1af99313d4feb80d4fb1c5db43caef002af01875","/canvaskit/canvaskit.js":"12fc7c0984eb5c8544522d7808ded089cec10c2284874bb1e076f3e22826f972","/canvaskit/webparagraph/canvaskit.wasm":"e5ec2e9ef7c3ab9093619b0800c75d7c0ccda4ea0d15caae4202c8c7f5b51033","/canvaskit/webparagraph/canvaskit.js.symbols":"dda47be5f43d10f25b4357d1fa4684b1fdb83773fb6eec76d98bf4d12ebda36d","/canvaskit/webparagraph/canvaskit.js":"8919d92321749f4f34a29896471d64371515ff1a8778eb470926879863c1aa17","/canvaskit/chromium/canvaskit.wasm":"1d7122273a330ea8a9877cf3c616376cd04acbdd483c70b355bf011ffc12cccb","/canvaskit/chromium/canvaskit.js.symbols":"10268c67393f6bed630bc5ef2858316c450dda17d1c464a438f95a12d84ed211","/canvaskit/chromium/canvaskit.js":"fd81aa62186f31b35b8ac85c27c711353d9ab6232a94ebef33856e1659f33f78","/assets/assets/images/subscription_banner.png":"2776f799d2c08e16293ea024aecc4bb66295f94c903f6af7a4c01ba16fc3ee2c","/assets/assets/images/street.png":"ed47817538c91da3895b6dbb2062c7819be385304da5a75680b0f11f9dd1c653","/assets/assets/images/shop_trendz.png":"c0a2159774bd24a9d672d53bb426a5266bbc864ecb30f7e2f52e9e25f373dd80","/assets/assets/images/shop_profile.jpg":"bf8b5af328eb7544b8fd365b81fd3a2302e3aeb1662d4cb265b2385298203bd2","/assets/assets/images/shop_murugan.png":"4e4c1d3353eef36fa70dbe7d6bb74727f5d703c817ec5ff6104ecddd4a3f8832","/assets/assets/images/shop_mobile.png":"3a3b89bc3cf56a80935c6a8932871e7ad881d0f21c37126617bebf7a8ebafd60","/assets/assets/images/shop_krishna.png":"9cfcd5e07371e8435215776cdd4195d3c244ea73b5f2dabcaba6f9ccc9c8e863","/assets/assets/images/shop_kfc.png":"b3ca40eb4608d37e9b4780f84fc7227f738f88676ef9b63d0d80787d0330589f","/assets/assets/images/shop_fresh.png":"c95fda136cc6276013158bff11d7b446d1e14170cea5d881b3115432143cc2e6","/assets/assets/images/shop_domino.png":"62c068b4870598596583011380283e8d82d5ce7881e077429f6b8606b6cbe1c5","/assets/assets/images/shop_cake.png":"3c8705b6d89e5d25f11115235da46a6035e45fc577a6849c4e31a2664ee5badf","/assets/assets/images/profile_top.png":"4d852514c84a71189395f2a17446fc19dea40fc565f877276c08c7cbdf7f9c2c","/assets/assets/images/profile_grid.png":"73def6e39f6be09477d44124781963fcc23cb25fb748a44447121da97f48547e","/assets/assets/images/preview_photo_3.png":"c61de984dfdc8f68802a556d6a4a1a75d9e6975747a81ea620b4799c774d6578","/assets/assets/images/preview_photo_2.png":"c550d9c6ab4830405af83d34c22ad595f5163dcdbea8006c10aa4ba7366510d9","/assets/assets/images/preview_photo_1.png":"bc09fc183d1a7a9310ca1cf7fcd3994c73c2ce380b61f1d42a26a3cd822116c6","/assets/assets/images/post_detail.jpg":"0d96910c753370ca5220864b06190617ad678f297cbfb0b70c76fdaa5e9d036d","/assets/assets/images/owner_post_tees.png":"4c97e9ff4a01e2a0a6ba44458936f7b38eba8b84a67a69acf33797b247c991ea","/assets/assets/images/owner_post_shirts.png":"81d9c06406865dbf825224f8801eb159c085c1ea7ff2cfd1fd5426fc4de00b04","/assets/assets/images/owner_post_new.png":"d6e571272c5a0d9f3be5b2956d591168e0a6c0fb1f3dc00b506eb02a6b8ded49","/assets/assets/images/owner_post_maroon.png":"5004500d129b2acacdf99fb45e49a8f819b4934abcccef30e02b56bd31348f83","/assets/assets/images/owner_post_jeans.png":"2b9021cdc8619a0c0b10469fc6532be396d9a59df52e6159559ba887377238f1","/assets/assets/images/owner_post_formal.png":"bc8d01f70ac22af68ca7062dac6c95587ccbab965fceade7e3c856b210b7f29a","/assets/assets/images/owner_post.png":"83937e30730a491ea062d6522b196ab0f1a2f6d9ae3a52c41fdd31d5ed686cd9","/assets/assets/images/owner_hero.png":"233bd6a133dd8002c94981d0a78485b7bf137dd12a62dfa6b747f9ffa33668c0","/assets/assets/images/owner_card.png":"df612b9887e2cbf568b5a8c87db67dec13095f491e769443b5e9ad1f0f3b1299","/assets/assets/images/owner_banner.png":"587b043484590e920c31ca1567373768f17fb372bb345be74e985bfddf891031","/assets/assets/images/offer_pizza.png":"9773006a98298dfff4e0443c4e6df3f4c35a253fd39032bab5d5dca8bdcbfd8b","/assets/assets/images/offer_meals.png":"5e39dd1b74060feb6d50375be5d9b40f2344564578a79c01dd0532bec707b8e3","/assets/assets/images/offer_kfc.png":"c16c5899e2a0f7df433c7f04a12bfcca32c9c52cd35832cb4d99c85ff01e1626","/assets/assets/images/offer_burger.png":"23239c2b58325caa56a67eceddc7cfd08b6efeb977c71b38a49be21dbb263329","/assets/assets/images/liked_shoes.png":"de1b260fa95250a0fc9da147f9ed9406f13e51a48df3fb885ff2f76aeefe4252","/assets/assets/images/liked_pizza.png":"2e6f54d092d0669ffdc4f9cbdf2f054ee567542d9d9a22ef45dac5cb604d2355","/assets/assets/images/liked_mobile.png":"18ae0d34c370ef65471492e27d75dca0424ec84ba4518dc39c49d5f224b98f66","/assets/assets/images/liked_jeans.png":"39d136d225fff576ee9e4c067979895bff6b4bacb14f546fc6e2a855fd6d213d","/assets/assets/images/liked_burger.png":"837f82f4b0c5b78fbdd68f5d0138a4a507d1309c2f7d381a140689a9990a35f2","/assets/assets/images/liked_alfa.png":"beed946cf6b97810092806e323f0d1a00e391afb4b5b5ccb53994ae63373e542","/assets/assets/images/customer_subscription_banner.png":"f972c7cb47ec39e254db2ad2aac7417ac9bbc3c9283f5dba7c684f2b48df5cef","/assets/assets/images/customer_post.png":"9c87310084f04fe3f24091a97e53968d377416bd1af8c24e42930b944ec72d93","/assets/assets/images/customer_hero.png":"995561931cf97e0b9ca803f53ee7680c76559c8c6eec65b3547bdccb69797642","/assets/assets/images/customer_card.png":"4fc45493c627022e6ebdc256dcc157cc9ad108ea68fab35cb883d43842a0ae53","/assets/assets/images/customer_avatar.png":"e2f0bf1a3faa33116ca31fbe072bf40fe8a73be5393a2489a96a79ab010b2a42","/assets/assets/images/alfa_tshirts.png":"36b07be2c9a8823fac69bb8c2178c0c9ba8469daf53c553b39eb5340f7523a45","/assets/assets/images/alfa_store.png":"b0307c9da958aeb38a77eaa24042d80e2391515252010947181794a14dbb572a","/assets/assets/images/alfa_shirts.png":"fc730204e5b43ba2269ccd7aa7668dc512d2ae2bf9c117b6736be1d26d400787","/assets/assets/images/alfa_offers.png":"eb8f1d0a4c047ef9280e5414e5064ff76bcf0e6bc5b8da876ae67e8a082a6b46","/assets/assets/images/alfa_new.png":"fe4659abd66e220faff29605e6c5f5f6c314db301ff2c351cbb3cad3ec8a7beb","/assets/assets/images/alfa_jeans.png":"b902a697659bf609db030972c6bfd0f10759ed18dff1ec0eadd7403bc0d127b4","/assets/assets/images/alfa_formal.png":"0904dd27d2e474e00233e24b61527f4d3fb409d6ec5cfdcc11a7b8c117a1b156","/assets/assets/images/alfa_brands.png":"42c83b44d533c378e2111ba43bb302c81ccfb917d8e841c45050a109ee00e7e3","/assets/assets/images/alfa_alter.png":"bb6faf1e6d68ab84af482ea883a3a74e7d049b4760ade5e1b755aee8129c7bfb","/assets/assets/images/add_photo_3.png":"24f52a2c72b4d4980af31ab3825a82940a99dd31c42889fa376612cd89d08eb3","/assets/assets/images/add_photo_2.png":"cc2e5f9d79973f81b7a7cbb3743c1fd028c775ae2bf3c86605b2e0de7b4f8040","/assets/assets/images/add_photo_1.png":"016ba5073c2445c9f76ce77aa0a28c54fb930cbfab593e749fd470034d1e6ed5","/assets/assets/fonts/Poppins-SemiBold.ttf":"2bb0ff7945edc0a0d21de4b8e437475f585f8fcac757dfea0f61c0cb3c61cc2d","/assets/assets/fonts/Poppins-Regular.ttf":"45d45a37e1288c7bc59c55ed1b8c5b2ed3f00b0328e01ddb5d2285bb26100903","/assets/assets/fonts/Poppins-Medium.ttf":"aeebe4f7c4275566336a03d102abf2ddd1a43a46b71ed385b39eaa9809ded5be","/assets/assets/fonts/Poppins-Bold.ttf":"8af85f47e13582c4b89fc48baaac359022c2b9b5ebf80fcc457fa67e6311e15c","/assets/assets/audio/post-preview.wav":"ba63f027eeb8afa1ecbcfb6dfcbc8371c54ac5cf61ea2ef0c6a99da762bf4c12","/admin/README.md":"6f8c5a8ea058eb1e75718d17384d93bea74a6e0ab6003fa5698ec5652389c7bf","/admin/preview.html":"5fca9983242490ae258e7b9058ab571164c82373fc96c056c19b8c27e0c1beea","/admin/index.html":"056f041be0f293c59b9980516096b0fa0c1140cdac1f026bfee2238f63eb09b8","/admin/icons.js":"e87e5004e4b76b8f7642af59185851303f4ce1ad763bf771c2855f2f094d680c","/admin/admin.css":"ea8f6b2b0bb304243e2ab046d045a49834faeb6eb6bfcc65265ab43b85d8da61","/admin/admin-app.js":"6b1c6e6270db9abc362631357b92c04f5b72d717dd93a018649b4d13edacf703","/version.json":"7c64265d1f2156392d0259bd2fcc0e9b7301b40bcfdc681513fb9fc900963742","/auth.js":"ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe","/supabase_config.js":"633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a","/flutter_service_worker.js":"c73b271847ffc78c576de35e95f6b46187eefb1d97dcb08eb9d84c45954ff310","/assets/FontManifest.json":"58aa296bffe4b2602805ff616e0a9f49ac5690f4ffc654723b04f7de7bdf6be5","/assets/AssetManifest.bin":"5f24e1a6ac2b0056b951158802973412fd2c005d7079fe4c18dac5707af19fea","/assets/AssetManifest.bin.json":"403704c1973123e1f9f11ef2f0480cfed3c6c31364b4c8af1128b89640f71530","/assets/shaders/stretch_effect.frag":"c7ea7ea2d613db8d5334a40a3651848e6e035bc130e0fece2387159ab6c3b34c","/assets/shaders/ink_sparkle.frag":"e6b209e167e1957de7bfd709fff6f751be0e621c6f9eea1413c686a4cf59d248","/assets/fonts/MaterialIcons-Regular.otf":"7ad1018e87e9dbf8daae2853b0cb7e3dcadb805eae56bd270353b1981785db03","/assets/NOTICES":"4a2c623c1c8bec2cb57f8a026267daa93d85ed0d018d72fe93ded7cd234f7fad"}}
+[info] i  hosting: adding files to version [0/112] (0%) 
+[debug] [2026-12-29T14:58:42.729Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5:populateFiles 200
+[debug] [2026-12-29T14:58:42.729Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5:populateFiles {"uploadRequiredHashes":["633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a","ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files"}
+[debug] [2026-12-29T14:58:42.730Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:42.730Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:42.730Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:42.730Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:42.730Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a [none]
+[debug] [2026-12-29T14:58:42.730Z] >>> [apiv2][(partial)header] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:42.730Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a [stream]
+[debug] [2026-12-29T14:58:42.732Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe [none]
+[debug] [2026-12-29T14:58:42.732Z] >>> [apiv2][(partial)header] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:42.732Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe [stream]
+[debug] [2026-12-29T14:58:42.733Z] [hosting][populate queue][FINAL] {"max":2117,"min":2117,"avg":2117,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":2120}
+[debug] [2026-12-29T14:58:42.733Z] [hosting] uploads queued: 2
+[debug] [2026-12-29T14:58:44.447Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a 200
+[debug] [2026-12-29T14:58:44.448Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/633b4bfb4495da05dd08fc9262ddccbe71bd22812b2e41029383853357593f8a [stream]
+[debug] [2026-12-29T14:58:44.526Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe 200
+[debug] [2026-12-29T14:58:44.526Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5/files/ead46795b8d2cfc08685f34efcd9a9a16de7a50a5e5e8aaa961f08afc171a6fe [stream]
+[debug] [2026-12-29T14:58:44.526Z] [hosting][upload queue][FINAL] {"max":1796,"min":1719,"avg":1757.5,"active":0,"complete":2,"success":2,"errored":0,"retried":0,"total":2,"elapsed":1797}
+[info] i  hosting: upload complete 
+[info] +  hosting[local-offers-shop-26]: file upload complete 
+[debug] [2026-12-29T14:58:44.527Z] [hosting] deploy completed after 3954ms
+[debug] [2026-12-29T14:58:44.527Z] [
+  {
+    "config": {
+      "public": "Mobile/build/web",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "/@(index.html|app_sw.js|flutter_bootstrap.js|supabase_config.js|auth.js|posts.js|billing.js|push.js)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/admin/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            }
+          ]
+        }
+      ],
+      "site": "local-offers-shop-26"
+    },
+    "version": "projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5"
+  }
+]
+[info] i  hosting[local-offers-shop-26]: finalizing version... 
+[debug] [2026-12-29T14:58:44.529Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:44.529Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:44.529Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5 updateMask=status%2Cconfig
+[debug] [2026-12-29T14:58:44.529Z] >>> [apiv2][(partial)header] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:44.529Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}],"headers":[{"glob":"/@(index.html|app_sw.js|flutter_bootstrap.js|supabase_config.js|auth.js|posts.js|billing.js|push.js)","headers":{"Cache-Control":"no-cache"}},{"glob":"/admin/**","headers":{"Cache-Control":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}}]}}
+[debug] [2026-12-29T14:58:47.530Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5 200
+[debug] [2026-12-29T14:58:47.530Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5 {"name":"projects/local-offers-shop-26/sites/local-offers-shop-26/versions/a1fee1a954a0b7c5","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"no-cache"},"glob":"/@(index.html|app_sw.js|flutter_bootstrap.js|supabase_config.js|auth.js|posts.js|billing.js|push.js)"},{"headers":{"Cache-Control":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"},"glob":"/admin/**"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-12-29T14:58:37.925744Z","createUser":{"email":"rmariselvam2007@gmail.com"},"finalizeTime":"2026-12-29T14:58:47.264761Z","finalizeUser":{"email":"rmariselvam2007@gmail.com"}}
+[debug] [2026-12-29T14:58:47.530Z] [hosting] finalized version for local-offers-shop-26:[object Object]
+[info] +  hosting[local-offers-shop-26]: version finalized 
+[info] i  hosting[local-offers-shop-26]: releasing new version... 
+[debug] [2026-12-29T14:58:47.531Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:47.531Z] Checked if tokens are valid: true, expires at: 1798558148876
+[debug] [2026-12-29T14:58:47.531Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/channels/live/releases versionName=projects%2Flocal-offers-shop-26%2Fsites%2Flocal-offers-shop-26%2Fversions%2Fa1fee1a954a0b7c5
+[debug] [2026-12-29T14:58:47.531Z] >>> [apiv2][(partial)header] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/channels/live/releases  x-goog-user-project=local-offers-shop-26
+[debug] [2026-12-29T14:58:47.531Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/local-offers-shop-26/sites/local-offers-shop-26/channels/live/releases {}
