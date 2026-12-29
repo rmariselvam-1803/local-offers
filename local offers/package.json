@@ -4,27 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test:admin": "node --test server/admin-api.test.mjs",
-    "test:api": "node --test server/auth-api.test.mjs server/post-api.test.mjs server/admin-api.test.mjs server/billing-api.test.mjs server/push-api.test.mjs",
-    "admin:bootstrap": "node scripts/bootstrap-admin.mjs",
-    "start": "node scripts/preview-flutter.mjs",
-    "test:auth": "node --test server/auth-api.test.mjs",
-    "package:live": "node scripts/package-live.mjs",
-    "dev": "node scripts/preview-flutter.mjs",
-    "dev:solid": "vite",
-    "preview:flutter": "node scripts/preview-flutter.mjs",
-    "build": "vite build",
-    "preview": "vite preview"
+    "test:audio": "node --test scripts/post-music.test.mjs scripts/feed-sound.test.mjs",
+    "serve": "npx -y firebase-tools@latest emulators:start --only hosting",
+    "deploy": "npx -y firebase-tools@latest deploy --only hosting"
   },
-  "dependencies": {
-    "busboy": "^1.6.0",
-    "google-auth-library": "^11.3.1",
-    "solid-js": "^1.9.10"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "ssh2": "^1.17.0",
     "vite": "^6.3.5",
     "vite-plugin-solid": "^2.11.10"
   }
 }
-

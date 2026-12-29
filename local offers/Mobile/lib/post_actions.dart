@@ -258,7 +258,7 @@ void openPostShare(BuildContext context, {String body = 'Branded Shirts Flat 50%
                 style: FilledButton.styleFrom(backgroundColor: const Color(0xFFFF2D55)),
                 onPressed: () async {
                   try {
-                    await Clipboard.setData(ClipboardData(text: '$body\nhttps://freshlyfish.starlosoft.com/local-offers/'));
+                    await Clipboard.setData(ClipboardData(text: '$body\nhttps://local-offers-shop-26.web.app/'));
                   } catch (_) {
                     if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not copy. Please try again.')));
                     return;

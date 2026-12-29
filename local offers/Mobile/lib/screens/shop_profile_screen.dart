@@ -143,7 +143,7 @@ class _ShopProfileScreenState extends State<ShopProfileScreen> {
       'Share this shop or copy the shop link.',
       actionLabel: 'Copy link',
       action: () {
-        Clipboard.setData(const ClipboardData(text: 'https://freshlyfish.starlosoft.com/local-offers/'));
+        Clipboard.setData(const ClipboardData(text: 'https://local-offers-shop-26.web.app/'));
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Shop link copied')));
       },
     );

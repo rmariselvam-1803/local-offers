@@ -3,6 +3,8 @@ dist
 .DS_Store
 *.local
 .env
-.ssh-password.local*
-server/data/
-release/
+.env.*
+!.env.example
+.firebase/
+Mobile/build/
+Mobile/.dart_tool/

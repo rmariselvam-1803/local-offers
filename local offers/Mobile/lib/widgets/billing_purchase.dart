@@ -97,7 +97,9 @@ class _BillingPurchaseState extends State<BillingPurchase>
                               ? 'Retry connection'
                               : trial
                                   ? 'Start 2 months free →'
-                                  : 'Pay ₹${amount.toStringAsFixed(0)} →',
+                                  : amount <= 0
+                                      ? 'Activate free plan →'
+                                      : 'Pay ₹${amount.toStringAsFixed(0)} →',
                   style: const TextStyle(
                       fontSize: 17, fontWeight: FontWeight.w800)))),
       const SizedBox(height: 10),
@@ -147,7 +149,7 @@ class SubscriptionReceipt extends StatelessWidget {
       'Payment': s?['trial'] == true
           ? 'Free trial · ₹0'
           : paid.isNotEmpty
-              ? 'Razorpay · ₹${((paid.first['amount'] as num) / 100).toStringAsFixed(0)}'
+              ? 'Active plan · ₹${((paid.first['amount'] as num) / 100).toStringAsFixed(0)}'
               : 'Verified subscription'
     };
     return Column(
