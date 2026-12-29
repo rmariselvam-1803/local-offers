@@ -4,6 +4,7 @@
   const SUPABASE_KEY = 'sb_publishable_8njBzWSe_Pw4mTlZ_MO2tw_jI0MOZ_E';
   const SESSION_KEY = 'local-offers.supabase.session';
   const ROLE_KEY = 'local-offers.supabase.role';
+  const PENDING_ROLE_KEY = 'local-offers.supabase.pending_role';
 
   function readSession() {
     try {
@@ -30,6 +31,30 @@
       return null;
     }
   }
+
+  // Capture Supabase OAuth redirect tokens from URL hash (#access_token=...&refresh_token=...)
+  (function captureOAuthRedirect() {
+    try {
+      const hash = window.location.hash;
+      if (!hash || !hash.includes('access_token=')) return;
+      const params = new URLSearchParams(hash.slice(1));
+      const access_token = params.get('access_token');
+      const refresh_token = params.get('refresh_token');
+      const expires_in = Number(params.get('expires_in') || '3600');
+      if (!access_token) return;
+      const pendingRole = localStorage.getItem(PENDING_ROLE_KEY) || readRole() || 'customer';
+      localStorage.removeItem(PENDING_ROLE_KEY);
+      saveSession(
+        {
+          access_token,
+          refresh_token: refresh_token || '',
+          expires_at: Math.floor(Date.now() / 1000) + expires_in,
+        },
+        ['customer', 'owner'].includes(pendingRole) ? pendingRole : 'customer'
+      );
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {}
+  })();
 
   async function ensureToken() {
     const sess = readSession();
@@ -131,6 +156,7 @@
   window.localOffersSupabase = Object.freeze({
     url: SUPABASE_URL,
     key: SUPABASE_KEY,
+    pendingRoleKey: PENDING_ROLE_KEY,
     readSession,
     saveSession,
     readRole,
