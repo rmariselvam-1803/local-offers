@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Exclusive local offers from shops near you">
+  <meta name="theme-color" content="#FF3B30">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Local Offers">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Local Offer Shop</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    #install-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 78px;
+      z-index: 2147483647;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      font-family: Poppins, Segoe UI, sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    #install-text { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.3; }
+    #install-btn {
+      border: 0;
+      border-radius: 10px;
+      background: #FF2D55;
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 10px 12px;
+    }
+    #install-dismiss {
+      border: 0;
+      background: transparent;
+      color: white;
+      min-width: 36px;
+      min-height: 36px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="install-bar">
+    <div id="install-text">Phone-la app-ah install panna</div>
+    <button id="install-btn" type="button">Install app</button>
+    <button id="install-dismiss" type="button" aria-label="Close install banner">&times;</button>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      const nativeRegister = navigator.serviceWorker.register.bind(navigator.serviceWorker);
+      navigator.serviceWorker.register = function (url, options) {
+        const href = String(url);
+        if (href.indexOf('flutter_service_worker') !== -1) {
+          return nativeRegister('app_sw.js?v=4', { scope: './' });
+        }
+        return nativeRegister(url, options);
+      };
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('app_sw.js?v=4', { scope: './' });
+      });
+    }
+    (function () {
+      var bar = document.getElementById('install-bar');
+      var text = document.getElementById('install-text');
+      var button = document.getElementById('install-btn');
+      document.getElementById('install-dismiss').addEventListener('click', function () {
+        bar.style.display = 'none';
+      });
+      var deferred = null;
+      var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      if (standalone) return;
+      function openChrome() {
+        var appUrl = new URL('./', document.baseURI);
+        var intent = 'intent://' + appUrl.host + appUrl.pathname + '#Intent;scheme=' + appUrl.protocol.replace(':', '') + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(appUrl.href) + ';end';
+        window.location.href = intent;
+      }
+      text.textContent = 'Vivo browser-la install varathu. Chrome-la open pannunga.';
+      button.textContent = 'Open in Chrome';
+      button.style.display = 'inline-block';
+      bar.style.display = 'flex';
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        deferred = event;
+        text.textContent = 'Home screen-la app-ah veika';
+        button.textContent = 'Install app';
+        bar.style.display = 'flex';
+      });
+      button.addEventListener('click', function () {
+        if (deferred) {
+          deferred.prompt();
+          deferred.userChoice.then(function () {
+            bar.style.display = 'none';
+            deferred = null;
+          });
+          return;
+        }
+        openChrome();
+      });
+    })();
+  </script>
+  <script src="post_music.js"></script>
+  <script src="feed_sound.js"></script>
+  <script src="auth.js"></script>
+  <script src="posts.js"></script>
+  <script src="billing.js"></script>
+  <script src="push.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

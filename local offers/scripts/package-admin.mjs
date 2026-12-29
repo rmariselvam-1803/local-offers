@@ -1,0 +1,13 @@
+import {mkdirSync,cpSync,copyFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const out=path.join(root,'release','local-offers-admin-backend');
+mkdirSync(out,{recursive:true});
+for(const folder of ['server','scripts','Mobile/build'])mkdirSync(path.join(out,folder),{recursive:true});
+for(const file of ['package.json','package-lock.json','.env.example'])copyFileSync(path.join(root,file),path.join(out,file));
+for(const file of readdirSync(path.join(root,'server')))if((file.endsWith('.mjs')&&!file.endsWith('.test.mjs'))||file==='ADMIN_API.md'||file==='DEPLOY.md')copyFileSync(path.join(root,'server',file),path.join(out,'server',file));
+for(const file of ['preview-flutter.mjs','bootstrap-admin.mjs'])copyFileSync(path.join(root,'scripts',file),path.join(out,'scripts',file));
+cpSync(path.join(root,'Mobile','build','web'),path.join(out,'Mobile','build','web'),{recursive:true});
+writeFileSync(path.join(out,'README.md'),'# Local Offers + Admin backend\n\nNode 24+: npm ci, npm run admin:bootstrap, npm start.\nOpen http://127.0.0.1:5173/local-offers/admin/.\nCredentials are generated locally in .admin-credentials.local.\nSee server/ADMIN_API.md for configuration and API routes.\nNo database, credential file, secrets or node_modules are included.\n');
+console.log(out);

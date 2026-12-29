@@ -1,0 +1,37 @@
+{
+    "id": "/local-offers/",
+    "name": "Local Offer Shop",
+    "short_name": "Local Offers",
+    "start_url": "/local-offers/",
+    "scope": "/local-offers/",
+    "display": "standalone",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FF3B30",
+    "description": "Exclusive local offers from shops near you",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png?v=2",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png?v=2",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png?v=2",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png?v=2",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
