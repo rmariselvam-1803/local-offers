@@ -1,4 +1,16 @@
 {
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Local Offer Shop",
+        "supportEmail": "rmariselvam2007@gmail.com",
+        "authorizedRedirectUris": [
+          "https://local-offers-shop-26.firebaseapp.com/__/auth/handler",
+          "https://local-offers-shop-26.web.app/__/auth/handler"
+        ]
+      }
+    }
+  },
   "hosting": {
     "public": "Mobile/build/web",
     "ignore": [
