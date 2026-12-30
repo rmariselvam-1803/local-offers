@@ -24,7 +24,7 @@
     const postIds = rows.map((r) => r.id);
 
     const [shopsRows, followsRows, activityRows] = await Promise.all([
-      sb().request(`/rest/v1/shops?select=owner_id,avatar_path&owner_id=in.(${ownerIds.map(encodeURIComponent).join(',')})`),
+      sb().request(`/rest/v1/shops?select=owner_id,avatar_path,status,deleted_at&owner_id=in.(${ownerIds.map(encodeURIComponent).join(',')})`),
       viewerId
         ? sb().request(`/rest/v1/shop_follows?select=shop_owner_id&follower_id=eq.${encodeURIComponent(viewerId)}`)
         : Promise.resolve([]),
@@ -33,12 +33,14 @@
         : Promise.resolve([]),
     ]);
 
+    const activeShopSet = new Set((shopsRows || []).filter((s) => s.status === 'Active' && s.deleted_at === null).map((s) => s.owner_id));
+    const visibleRows = rows.filter((r) => activeShopSet.has(r.owner_id));
     const avatarByOwner = new Map((shopsRows || []).map((s) => [s.owner_id, s.avatar_path]));
     const followingSet = new Set((followsRows || []).map((f) => f.shop_owner_id));
     const likedSet = new Set((activityRows || []).filter((a) => a.kind === 'liked').map((a) => a.post_id));
     const savedSet = new Set((activityRows || []).filter((a) => a.kind === 'saved').map((a) => a.post_id));
 
-    return rows.map((row) => {
+    return visibleRows.map((row) => {
       const media = [...(row.post_media || [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
       const images = media
         .filter((m) => m.kind === 'photo')
