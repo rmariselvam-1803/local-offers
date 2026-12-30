@@ -7,12 +7,36 @@ window.localOffersAuth = {
     try {
       const authUser = await sb.request('/auth/v1/user');
       if (!authUser?.id) return 'null';
-      const rows = await sb.request(`/rest/v1/profiles?id=eq.${encodeURIComponent(authUser.id)}&select=id,name,email,phone,avatar_url,provider,status,deleted_at`);
-      const prof = rows?.[0];
+      let rows = await sb.request(`/rest/v1/profiles?id=eq.${encodeURIComponent(authUser.id)}&select=id,name,email,phone,avatar_url,provider,status,deleted_at`);
+      let prof = rows?.[0];
+      if (!prof) {
+        const meta = authUser.user_metadata || {};
+        await sb.request('/rest/v1/profiles', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=merge-duplicates' },
+          body: {
+            id: authUser.id,
+            name: meta.full_name || meta.name || (authUser.email ? authUser.email.split('@')[0] : 'Local Offers User'),
+            email: authUser.email || '',
+            avatar_url: meta.avatar_url || meta.picture || '',
+            provider: authUser.app_metadata?.provider || 'google',
+            status: 'Active',
+          },
+        });
+        rows = await sb.request(`/rest/v1/profiles?id=eq.${encodeURIComponent(authUser.id)}&select=id,name,email,phone,avatar_url,provider,status,deleted_at`);
+        prof = rows?.[0];
+      }
       if (!prof || prof.status !== 'Active' || prof.deleted_at !== null) {
         sb.saveSession(null, null);
         return 'null';
       }
+      try {
+        await sb.request('/rest/v1/user_roles', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=ignore-duplicates' },
+          body: { user_id: prof.id, role },
+        });
+      } catch {}
       return JSON.stringify({
         user: {
           id: prof.id,
@@ -38,8 +62,11 @@ window.localOffersAuth = {
     const sb = window.localOffersSupabase;
     const settings = await sb.request('/auth/v1/settings', { auth: false });
     if (!settings?.external?.google) {
-      throw new Error('Google Sign-In is not enabled yet. Please use Mobile Number login or enable Google in Supabase Auth.');
+      throw new Error('Google Sign-In is not enabled in Supabase Auth yet. Enable Google provider in Supabase Dashboard or use Mobile Number login.');
     }
+    try {
+      localStorage.setItem(sb.pendingRoleKey, role);
+    } catch {}
     const redirectTo = window.location.origin + '/';
     const authUrl = `${sb.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
     window.location.assign(authUrl);
